@@ -1,24 +1,22 @@
 # FAQ
 
-Also known as, the page you go to when NuVotifier isn't doing what it is supposed to.
-
 From maintaining NuVotifier for some time, I receive a lot of the same
 questions. I try to answer them the best I can in this document.
 
 ## I voted (or submitted a test vote) and nothing happened. Why isn't it working?
 
-Votifier v1 isn't smart enough to recover from errors. Most server list votifier
-implementations are even stupid enough to _ignore_ connection errors and report
-the vote as a success. Thus when using Votifier v1, there is no way to be sure
-that a vote is ever received by the receiving server.
+Votifier v1 isn't smart enough to recover from errors. Most server list Votifier
+implementations ignore connection errors and report the vote as a success. Thus
+when using Votifier v1, there is no way to be sure that a vote is ever received
+by the receiving server.
 
 Usually when NuVotifier doesn't report anything in the logs, the voting website
 is unable to connect to NuVotifier in the first place. The following things are
 usually to blame:
 
-+ NuVotifier errored out during startup - check your startup logs
++ NuVotifier did not enable - check your startup logs
 + NuVotifier couldn't bind to the ip/port combination - again, check your start
-  up logs. I have another section on NuVotifier failing to bind errors.
+  up logs.
 + NuVotifier is not bound to the correct IP - Check the bind ip parameter in the
   NuVotifier configuration. If that doesn't work, try `0.0.0.0` - this will tell
   NuVotifier to bind to ALL IPs it can.
@@ -60,12 +58,12 @@ configurations and server logs.
 
 ## Which forwarding mode should I use?
 
-NuVotifier comes with two baked in forwarding modes: proxy and pluginMessaging.
+NuVotifier comes with two baked in forwarding modes: `proxy` and `pluginMessaging`.
 Proxy mode should only ever be used when your network includes multiple
 BungeeCords. Otherwise, you should always use pluginMessaging - it is easier to
 set up and includes more forwarding mechanics.
 
-## Bungeecord gets my vote, however my backend servers don't.
+## THe proxy gets my vote, however my backend servers don't.
 
 First, make sure you are using the correct forwarding mode for your setup - you
 could save yourself a lot of headaches by using pluginMessaging instead of proxy
@@ -108,4 +106,6 @@ Reloads are not supported by NuVotifier. Restart your server, and use
 
 ## NuVotifier is lagging my server!
 
-No its not. One of your vote listeners is.
+NuVotifier by itself cannot lag your server, as its only main thread
+task is to call your vote listener. Your vote listener is likely taking
+a long time to process votes.
