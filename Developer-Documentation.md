@@ -30,9 +30,8 @@ following code snippets:
 ...
     <repositories>
         <repository>
-            <id>ibj-public</id>
-            <name>Ichbinjoe Public Repository</name>
-            <url>https://nexus.ibj.io/repository/maven-public/</url>
+            <id>bintray-repo</id>
+            <url>https://dl.bintray.com/nuvotifier/maven/</url>
         </repository>
         ...
     </repositories>
@@ -41,7 +40,7 @@ following code snippets:
         <dependency>
             <groupId>com.vexsoftware</groupId>
             <artifactId>nuvotifier-universal</artifactId>
-            <version>...</version>
+            <version>2.3.4</version>
             <scope>provided</scope>
         </dependency>
         ...
