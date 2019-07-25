@@ -57,7 +57,7 @@ You can include NuVotifier into your gradle project using the following lines:
 ...
 repositories {
     maven {
-        url 'https://nexus.ibj.io/repository/maven-public/'
+        url 'https://dl.bintray.com/nuvotifier/maven/'
     }
     ...
 }
