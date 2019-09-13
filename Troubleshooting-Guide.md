@@ -26,6 +26,7 @@ usually to blame:
   temporarily disable the firewall. Linux has a couple of different of culprits,
   including `iptables` and `ufw`.
 + You are using a shared host. Try asking the shared host to open a port for Votifier use.
++ You are homehosting or behind a NAT and didn't portforward.
 + Check your logs again. Check them very closely. Read each line and think about what it is telling you.
 
 ## I voted (or submitted a test vote) and I got an IOException in the console. What gives?
