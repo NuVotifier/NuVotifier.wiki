@@ -1,1 +1,1 @@
-_NuVotifier. Thanks for using our plugin!_
+_NuVotifier. Thanks for using our plugin!_no
