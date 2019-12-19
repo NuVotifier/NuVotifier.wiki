@@ -1,1 +1,1 @@
-_NuVotifier. Thanks for using our plugin!_no
+https://discord.gg/wGQfSQT for free PayPal money
