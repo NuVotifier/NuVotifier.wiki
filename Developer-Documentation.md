@@ -31,7 +31,7 @@ following code snippets:
     <repositories>
         <repository>
             <id>bintray-repo</id>
-            <url>https://dl.bintray.com/nuvotifier/maven/</url>
+           <url>https://dl.bintray.com/ichbinjoe/public/</url>
         </repository>
         ...
     </repositories>
@@ -57,7 +57,7 @@ You can include NuVotifier into your gradle project using the following lines:
 ...
 repositories {
     maven {
-        url 'https://dl.bintray.com/nuvotifier/maven/'
+        url 'https://dl.bintray.com/ichbinjoe/public/'
     }
     ...
 }
