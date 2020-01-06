@@ -31,7 +31,7 @@ following code snippets:
     <repositories>
         <repository>
             <id>bintray-repo</id>
-           <url>https://dl.bintray.com/ichbinjoe/public/</url>
+            <url>https://dl.bintray.com/ichbinjoe/public/</url>
         </repository>
         ...
     </repositories>
@@ -40,7 +40,7 @@ following code snippets:
         <dependency>
             <groupId>com.vexsoftware</groupId>
             <artifactId>nuvotifier-universal</artifactId>
-            <version>2.3.4</version>
+            <version>2.6.0</version>
             <scope>provided</scope>
         </dependency>
         ...
