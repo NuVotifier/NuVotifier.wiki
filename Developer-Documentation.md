@@ -69,6 +69,10 @@ dependencies {
 ...
 ```
 
+# Vote Listeners and VotifierEvent
+
+Read more about this here: https://github.com/vexsoftware/votifier/wiki/Vote-Listeners-and-VotifierEvent
+
 # Implementing NuVotifier v2 protocol in a server list
 
 NuVotifier provides production ready reference implementations for interacting
