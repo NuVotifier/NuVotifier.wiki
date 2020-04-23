@@ -25,7 +25,7 @@ community. Builds are automatically published by a CI operated by ParallelBlock.
 You can have your project depend on NuVotifier as a dependency through the
 following code snippets:
 
-```
+```xml
 <project>
 ...
     <repositories>
@@ -53,7 +53,7 @@ following code snippets:
 
 You can include NuVotifier into your gradle project using the following lines:
 
-```
+```groovy
 ...
 repositories {
     maven {
