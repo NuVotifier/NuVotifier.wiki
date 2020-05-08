@@ -14,9 +14,11 @@ Usually when NuVotifier doesn't report anything in the logs, the voting website
 is unable to connect to NuVotifier in the first place. The following things are
 usually to blame:
 
-+ NuVotifier did not enable - check your startup logs
-+ NuVotifier couldn't bind to the ip/port combination - again, check your start
-  up logs.
++ NuVotifier did not enable. Please check your startup logs and refer to other
+  entries in this FAQ to determine the fix.
++ NuVotifier couldn't bind to the IP and port combination you chose. Check your
+  start-up logs, determine if the IP and port is already in use, change them (or
+  kill the offending process) and try again.
 + NuVotifier is not bound to the correct IP - Check the bind ip parameter in the
   NuVotifier configuration. If that doesn't work, try `0.0.0.0` - this will tell
   NuVotifier to bind to ALL IPs it can.
@@ -26,19 +28,19 @@ usually to blame:
   temporarily disable the firewall. Linux has a couple of different of culprits,
   including `iptables` and `ufw`.
 + You are using a shared host. Try asking the shared host to open a port for Votifier use.
-+ You are homehosting or behind a NAT and didn't portforward.
++ You are home-hosting or behind a NAT and didn't port forward.
 + Check your logs again. Check them very closely. Read each line and think about what it is telling you.
 
-## I voted (or submitted a test vote) and I got an IOException in the console. What gives?
+## I voted (or submitted a test vote) and I got an exception in the console. What gives?
 
-How to treat an IOException depends on which specific IOException you receive:
+It depends on what exception you got:
 
 ### Connection reset by peer
 
 This means that the voting website 'closed' the TCP connection to NuVotifier
 before it could read the entire Vote message. NuVotifier _can't_ fix this,
 because this is an implementation issue with voting lists. If you are receiving
-this exception, report this to voting lists, not NuVotifier. 
+this exception, report this to the voting list in question, not NuVotifier. 
 
 If you are coming from a server list from a report of this error, consider
 implementing the Votifier v2 protocol - it is more secure, easier to implement,
@@ -59,20 +61,19 @@ configurations and server logs.
 
 ## Which forwarding mode should I use?
 
-NuVotifier comes with two baked in forwarding modes: `proxy` and `pluginMessaging`.
-Proxy mode should only ever be used when your network includes multiple
-BungeeCords. Otherwise, you should always use pluginMessaging - it is easier to
-set up and includes more forwarding mechanics.
+NuVotifier comes with two forwarding modes: `proxy` and `pluginMessaging`.
+You should most likely use `pluginMessaging` as it has the most features
+and is simple to set up, unless your network's topology is complex.
 
-## THe proxy gets my vote, however my backend servers don't.
+## The proxy gets my vote, however my backend servers don't.
 
 First, make sure you are using the correct forwarding mode for your setup - you
-could save yourself a lot of headaches by using pluginMessaging instead of proxy
+could save yourself a lot of headaches by using `pluginMessaging` instead of proxy
 mode. If you are still having issues, see the following sections.
 
-### PluginMessaging
+### Plugin Messaging
 
-PluginMessaging is a lot more straight forward than other forwarding methods. If
+Plugin Messaging is a lot more straight forward than other forwarding methods. If
 it does not work, check the following things:
 
 + Is the plugin messaging channel the same everywhere? Make sure it is lower
@@ -85,7 +86,8 @@ it does not work, check the following things:
 
 A lot more can go wrong when using proxy. A lot of people do not set it up
 correctly. If you are using proxy mode, make absolutely sure you actually need
-proxy mode. With that being said, here are some things you can check:
+proxy mode. (The general rule is that if you have to ask if you need it, you
+probably don't.) With that being said, here are some things you can check:
 
 + For each backend server, diagnose connection issues according to simply not
   getting votes - usually the server is unable to bind to a port, or there is
@@ -97,8 +99,11 @@ proxy mode. With that being said, here are some things you can check:
 
 ## Does NuVotifier support X?
 
-The answer is yes if the original Votifier supported it or if the plugin says
-they support NuVotifier.
+The answer is yes if the original Votifier supported it.
+
+The only exception are legacy listener classes (those placed in the `listeners`
+directory in the plugin folder). These listeners are legacy and very few examples
+of such plugins that are updated still exist.
 
 ## I used /reload or /plugman on NuVotifier and now it doesn't work!
 
