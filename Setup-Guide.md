@@ -90,6 +90,27 @@ the following locations:
 The plugin should then be placed in the `plugins/` directory of the Bungeecord
 server as well as each of the Minecraft servers.
 
+### Vote Listeners
+
+Once you've installed and configured NuVotifier, you'll need to install a vote listener.
+**NuVotifier does not include any listeners by default** - this is left up to plugins
+to do. We've included a partial list of listeners for Bukkit-based servers and Sponge.
+
+#### Bukkit
+
+Here is a partial list of well-known vote listeners for **Bukkit** servers (Spigot, Paper, ...):
+
+* [SuperbVote](https://www.spigotmc.org/resources/superbvote.11626/)
+* [Enjin](https://www.spigotmc.org/resources/enjin-cms-donationcraft-plugin.17209/)
+* [VotingPlugin](https://www.spigotmc.org/resources/votingplugin.15358/)
+* [UltimateVotes](https://www.spigotmc.org/resources/ultimatevotes-1-8-8-1-15-2-spigot-bungeecord-uuid.516/) (paid)
+
+If none of these suit you, there are plenty of listeners you can search for.
+
+#### Sponge
+
+The only well-known choice is [SeriousVote](https://ore.spongepowered.org/curscascis/SeriousVote).
+
 ### Vote Forwarding
 
 The following sections describe how vote forwarding works. Vote forwarding is an
