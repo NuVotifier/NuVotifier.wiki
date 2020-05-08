@@ -102,8 +102,8 @@ probably don't.) With that being said, here are some things you can check:
 The answer is yes if the original Votifier supported it.
 
 The only exception are legacy listener classes (those placed in the `listeners`
-directory in the plugin folder). These listeners are legacy and very few examples
-of such plugins that are updated still exist.
+directory in the plugin folder). These listeners are legacy and almost none of
+these listeners are still in active use.
 
 ## I used /reload or /plugman on NuVotifier and now it doesn't work!
 
