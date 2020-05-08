@@ -73,7 +73,7 @@ Here is a partial list of well-known vote listeners for **Bukkit** servers (Spig
 * [Enjin](https://www.spigotmc.org/resources/enjin-cms-donationcraft-plugin.17209/)
 * [VotingPlugin](https://www.spigotmc.org/resources/votingplugin.15358/)
 * [UltimateVotes](https://www.spigotmc.org/resources/ultimatevotes-1-8-8-1-15-2-spigot-bungeecord-uuid.516/) (paid)
-* [VoteParty](spigotmc.org/resources/987/) (paid)
+* [VoteParty](https://www.spigotmc.org/resources/987/) (paid)
 
 If none of these suit you, there are plenty of listeners you can search for.
 
