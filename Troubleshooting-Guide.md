@@ -55,6 +55,13 @@ This means that your computer's operating system closed the TCP connection to
 NuVotifier before it could read the entire Vote message. Usually this is due to
 a firewall - disable firewalls on your system and try again.
 
+### `UnsupportedOperationException: direct buffer`
+
+If you get this, then you are likely running Sponge and are forwarding votes from
+a proxy. You have an old version of NuVotifier (most likely 2.3.2.2) which made
+some incorrect assumptions about channel buffers. To fix the problem, you will
+need to [download the latest version of NuVotifier](https://github.com/NuVotifier/NuVotifier/releases).
+
 ### Other IOExceptions
 
 Other errors don't show up commonly enough - report an issue with your
