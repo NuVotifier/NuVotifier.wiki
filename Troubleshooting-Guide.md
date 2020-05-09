@@ -30,7 +30,11 @@ usually to blame:
 + You are using a shared host. Try asking the shared host to open a port for Votifier use.
 + You are home-hosting or behind a NAT and didn't port forward.
 + Check your logs again. Check them very closely. Read each line and think about what it is telling you.
+
+If you're getting some output:
+
 + Your server successfully received the vote, but nothing happened because you don't have a vote listener installed. [Install one](https://github.com/NuVotifier/NuVotifier/wiki/Setup-Guide#vote-listeners) and try again.
++ Your server can't decrypt the vote (you'll get `Could not decrypt data (is your key correct?)` in the logs). Please double-check that the public keys on the server/proxy and the server list match.
 
 ## I voted (or submitted a test vote) and I got an exception in the console. What gives?
 
