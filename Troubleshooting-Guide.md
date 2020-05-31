@@ -136,6 +136,11 @@ get NuVotifier working again is to do a full restart of the server.
 
 ## NuVotifier is lagging my server!
 
-NuVotifier by itself cannot lag your server, as its only main thread
-task is to call your vote listener. Your vote listener is likely taking
-a long time to process votes.
+NuVotifier is incapable of causing lag when used by itself. NuVotifier's activities
+always take place off the server threads. Only when a vote is received and validated
+does NuVotifier take any sort of action that requires access to the server threads.
+
+It is much more likely your vote listener (or a command you invoke when a vote is received)
+is likely taking too long to process votes, which can cause the problem. You should
+take a look at your vote listener and the commands you're executing in order to determine
+the lag cause (timings from Paper and Sponge can help you here).
