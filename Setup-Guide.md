@@ -130,10 +130,14 @@ some exceptions in multi-proxy networks.
 First off, we should configure each of the Minecraft servers. Open each of the
 servers' NuVotifier configurations. Each one should have `method` under the
 `forwarding` configuration section set to `pluginMessaging`. Under the
-`pluginMessaging` configuration section, `channel` is set to `nuvotifier:votes`.
-This is a safe default (and is protected from injection by a hacked Minecraft
-client) and you should not normally need to change it. If you choose to change
-it, though, make sure you change it everywhere on your network.
+`pluginMessaging` configuration section, `channel` is set by default to
+`nuvotifier:votes`. This is a safe default (it is required for 1.13+ support)
+and you should not normally need to change this. If you choose to change
+it, though, make sure you change it everywhere on your network. Note that
+it is important that your backend servers can only be accessed by your proxy
+(no direct connections!) or a malicious attacker could spam your server with
+votes. NuVotifier protects this channel but only if every connection goes
+through your proxy.
 
 Since we are receiving forwarded votes through plugin messaging and not through
 network ports, we should set `port` on each of the Minecraft servers to -1. This
