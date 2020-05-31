@@ -119,8 +119,18 @@ these listeners are still in active use.
 
 ## I used /reload or /plugman on NuVotifier and now it doesn't work!
 
-Reloads are not supported by NuVotifier. Restart your server, and use
-`/nvreload` in the console to reload the NuVotifier configuration. 
+This applies to Bukkit users only.
+
+The `/reload` command (and in general reloading plugins) is
+[a fundamentally broken concept](https://matthewmiller.dev/blog/problem-with-reload/).
+It is also difficult to support in the face of plugins that do their own thread
+management and rely on external dependencies, such as NuVotifier (which uses Netty).
+It would be difficult (and ultimately unproductive) to modify NuVotifier to be
+reload-safe.
+
+If you are looking to reload the NuVotifier configuration file, use `/nvreload`.
+If you have already tried to reload NuVotifier or the server, the best way to
+get NuVotifier working again is to do a full restart of the server.
 
 ## NuVotifier is lagging my server!
 
