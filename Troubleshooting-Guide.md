@@ -115,7 +115,9 @@ The answer is yes if the original Votifier supported it.
 
 The only exception are legacy listener classes (those placed in the `listeners`
 directory in the plugin folder). These listeners are legacy and almost none of
-these listeners are still in active use.
+these listeners are still in active use. Since these listeners were largely for
+Bukkit, the recommended solution is to convert the listener classes into a regular
+Bukkit plugin (you may want to find the original source code or decompile them).
 
 ## I used /reload or /plugman on NuVotifier and now it doesn't work!
 
