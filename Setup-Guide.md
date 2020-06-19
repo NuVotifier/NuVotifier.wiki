@@ -40,7 +40,6 @@ locations:
   release location
 + [SpigotMC](https://www.spigotmc.org/resources/nuvotifier.13449/) - SpigotMC
   release mirror
-+ [repo.parallelblock.com](https://repo.parallelblock.com/repository/public-raw/nuvotifier/nuvotifier.jar) - ParallelBlock CI 'hot off the presses' releases
 
 The NuVotifier jar should then be placed within the `plugins/` folder of your
 Minecraft server. When you then start your server, NuVotifier will generate
