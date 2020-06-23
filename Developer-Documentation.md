@@ -93,58 +93,13 @@ written to `universal/build/libs/nuvotifier-{version}.jar`.
 The build directories can be cleaned instead using the `./gradlew clean` (and
 `./gradlew.bat build`) command.
 
-# Implementing NuVotifier v2 protocol in a server list
+# Implementing NuVotifier in a server list
 
 NuVotifier provides production ready reference implementations for interacting
 with NuVotifier servers. These libraries are available below:
 
 - [NodeJS](https://github.com/NuVotifier/votifier2-js)
 - [PHP](https://github.com/NuVotifier/votifier2-php)
-- [Golang](https://github.com/minecrafter/go-votifier)
+- [Golang](https://github.com/NuVotifier/go-votifier)
 
-## V2 Protocol Documentation
-
-The Votifier V2 protocol includes a number of security and utility improvements over V1. The protocol is:
-1. Open a connection to Votifier
-2. Votifier sends its greeting line
-    ```
-    VOTIFIER <version> <challenge>
-    ```
-    Note the addition of a challenge in the greeting. You will need this in creating the vote payload.
-3. Serverlist sends the vote
-    The Vote sent to the server is constructed as:
-    | type | value |
-    | ---- | ----- |
-    | short | MAGIC |
-    | short | Length of message |
-    | byte[] | message |
-    
-    ...where the magic value is `0x733A`.
-    
-    The message is a JSON payload:
-    ```json
-    {
-        "signature": "<Base64 encoded HmacSHA256 signature of the payload>",
-        "payload": "<Vote JSON>"
-    }
-    ```
-    
-    The Vote JSON is:
-    ```json
-    {
-        "serviceName": "<serverlist name>",
-        "username": "<player name>",
-        "address": "<player's IP address>",
-        "timestamp": "timestamp of the vote (in millis)",
-        "challenge": "<challenge string from the greeting>"
-    }
-    ```
-4. Votifier responds with status information in the form of a JSON Object:
-    ```json
-    {
-        "status": "<status text>",
-        "cause": "<cause>",
-        "error": "<error>"
-    }
-    ```
-    If successful, the `status` should be `ok`
+For protocol documentation, see the [[Technical QA]].
