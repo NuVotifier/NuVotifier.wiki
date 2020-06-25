@@ -134,16 +134,17 @@ If you have just one proxy, plugin messaging-based vote forwarding is the easies
 way to set up vote forwarding. With some exceptions, plugin messaging-based vote
 forwarding can work in multi-proxy networks.
 
-1. Before you continue, make sure your backend servers can only be accessed by
-your proxy (no direct connections!) or a malicious attacker could spam your
-server with votes. NuVotifier protects this channel but only if every connection
+**Before you continue, make sure your backend servers can only be accessed by**
+**your proxy (no direct connections!) or a malicious attacker could spam your**
+**server with votes.** NuVotifier protects this channel but only if every connection
 goes through your proxy.
-2. Configure each of the Minecraft servers by opening each of the
-servers' NuVotifier configurations. Each one should have `method` under the
-`forwarding` configuration section set to `pluginMessaging`. Since we are receiving
-forwarded votes through plugin messaging and not through network ports, we should
-set `port` on each of the Minecraft servers to -1. This will disable NuVotifier's port,
-while still allowing it to receive forwarded plugin messaging votes.
+
+Now you can configure each of the Minecraft servers to accept votes from the plugin
+messaging channel. Open each of the servers' NuVotifier configurations. Each one
+should have `method` under the `forwarding` configuration section set to `pluginMessaging`.
+Since we are receiving forwarded votes through plugin messaging and not through network
+ports, we should set `port` on each of the Minecraft servers to -1. This will disable
+NuVotifier's port, while still allowing it to receive forwarded plugin messaging votes.
 
 Now with the server configuration completed, we will configure the proxy. Open the proxy's
 NuVotifier plugin (found under the `plugins/NuVotifier/` directory, called `config.yml` for
