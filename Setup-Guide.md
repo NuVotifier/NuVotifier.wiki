@@ -123,11 +123,10 @@ single-server setups for some well-known choices.
 The plugin should then be placed in the `plugins/` directory of the proxy server
 as well as each of the Minecraft servers.
 
-### Vote Forwarding
-
-The following sections describe how vote forwarding works. Vote forwarding is an
-advanced configurable operation, and requires a lot of configuration to get
-correct.
+In the next sections, we'll discuss the two forms of vote forwarding supported by
+NuVotifier: plugin messaging based forwarding and proxy forwarding. **You should pay
+very close attention to these two sections** as they contain crucial information
+for configuring forwarding.
 
 ### Plugin messaging based forwarding
 
