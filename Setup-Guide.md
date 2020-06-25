@@ -27,9 +27,9 @@ using the proxy vote forwarding method.
 
 # Single Server Configuration (Bukkit / Spigot / Sponge)
 
-You will want to set up your server using these instructions when you only have
-one Minecraft server (Bukkit / Sponge). These are the most trivial installation
-steps.
+These instructions apply to users setting up a **single server** to accept
+votes from a server list. **In most cases, these are the steps you want to
+follow**.
 
 ## Installing the plugin on a server
 
@@ -47,16 +47,24 @@ the necessary configuration and initial keys for you.
 
 ## Configuring the plugin
 
-When running in a single server configuration, NuVotifier's default
-configuration works well. The only value which you may need to change is the
-`port` configuration value - this specifies the port on which NuVotifier
-listens to new votes. This port cannot be any port you are already using. For
-example, if Minecraft is running on the default port (25565), you cannot set
-`port` also to 25565. Make sure port is a number from 1-65535.
+By default, NuVotifier generates a configuration that is already suitable for
+a single-server configuration. However, you may need to change the port
+NuVotifier listens on, if you use a shared host or run multiple servers on the
+same machine.
 
 You can then add your server to server lists using the port you configured while
 also supplying your public key. At this point, you should be able to send a test
 vote to your server!
+
+Once you've verified NuVotifier can accept votes from your server lists, you'll
+need to set up a vote listener. See the next section for more details.
+
+### A Note on Changing the Port
+
+The port must be between 1 and 65535 and not in use by any other service,
+including the port of the server NuVotifier will be running on. For example,
+if Minecraft is running on the default port (25565), you cannot set `port` also
+to 25565.
 
 ## Vote Listeners
 
@@ -82,15 +90,15 @@ The only well-known choice is [SeriousVote](https://ore.spongepowered.org/cursca
 
 # Multi-server / Network configuration
 
-You will want to use these instructions when you have more than one server and
-are using a Minecraft proxy (such as BungeeCord, LilyPad, or Velocity).
+If you have more than one server and are using a Minecraft proxy (such as
+BungeeCord or Velocity), you'll need to follow these instructions.
 
 ## Single-Proxy BungeeCord/Velocity Networks
 
-When running a single-proxy network, NuVotifier is able to operate as both
-a vote receiver (emitting events for proxy based vote listeners) as well as
-a vote forwarder. NuVotifier's vote forwarding logic is also advanced enough
-to be used in a wide variety of ways.
+When running a single-proxy network, NuVotifier acts as a both a vote receiver
+(emitting events for proxy based vote listeners) as well as a vote forwarder.
+NuVotifier's vote forwarding logic is advanced enough to be used in a wide
+variety of ways.
 
 ### Installing the plugin on the servers
 
@@ -106,13 +114,14 @@ the following locations:
   release location
 + [SpigotMC](https://www.spigotmc.org/resources/nuvotifier.13449/) - SpigotMC
   release mirror
-+ [repo.parallelblock.com](https://repo.parallelblock.com/repository/public-raw/nuvotifier/nuvotifier.jar) - ParallelBlock CI 'hot off the presses' releases
 
-Likewise, you'll also want a vote listener - check the section for single-server setups
-for some well-known choices.
+The same JAR works for both proxies and servers.
 
-The plugin should then be placed in the `plugins/` directory of the Bungeecord
-server as well as each of the Minecraft servers.
+Likewise, you'll also want a vote listener on each server - check the section for
+single-server setups for some well-known choices.
+
+The plugin should then be placed in the `plugins/` directory of the proxy server
+as well as each of the Minecraft servers.
 
 ### Vote Forwarding
 
@@ -122,72 +131,57 @@ correct.
 
 ### Plugin messaging based forwarding
 
-This section describes how to set up plugin messaging forwarding. This is
-recommended if you have just one proxy, however this may also work with
-some exceptions in multi-proxy networks.
+If you have just one proxy, plugin messaging-based vote forwarding is the easiest
+way to set up vote forwarding. With some exceptions, plugin messaging-based vote
+forwarding can work in multi-proxy networks.
 
-First off, we should configure each of the Minecraft servers. Open each of the
+1. Before you continue, make sure your backend servers can only be accessed by
+your proxy (no direct connections!) or a malicious attacker could spam your
+server with votes. NuVotifier protects this channel but only if every connection
+goes through your proxy.
+2. Configure each of the Minecraft servers by opening each of the
 servers' NuVotifier configurations. Each one should have `method` under the
-`forwarding` configuration section set to `pluginMessaging`. Under the
-`pluginMessaging` configuration section, `channel` is set by default to
-`nuvotifier:votes`. This is a safe default (it is required for 1.13+ support)
-and you should not normally need to change this. If you choose to change
-it, though, make sure you change it everywhere on your network. Note that
-it is important that your backend servers can only be accessed by your proxy
-(no direct connections!) or a malicious attacker could spam your server with
-votes. NuVotifier protects this channel but only if every connection goes
-through your proxy.
+`forwarding` configuration section set to `pluginMessaging`. Since we are receiving
+forwarded votes through plugin messaging and not through network ports, we should
+set `port` on each of the Minecraft servers to -1. This will disable NuVotifier's port,
+while still allowing it to receive forwarded plugin messaging votes.
 
-Since we are receiving forwarded votes through plugin messaging and not through
-network ports, we should set `port` on each of the Minecraft servers to -1. This
-will disable NuVotifier's port, while still allowing it to receive forwarded
-plugin messaging votes. This will only work when using plugin messaging!
+Now with the server configuration completed, we will configure the proxy. Open the proxy's
+NuVotifier plugin (found under the `plugins/NuVotifier/` directory, called `config.yml` for
+BungeeCord, and `config.toml` for Velocity). Then apply the following changes:
 
-Since we have all of that configured, we can now move to the proxy's NuVotifier
-configuration. It is once again located under `plugins/NuVotifier/` directory
-(`config.yml` for BungeeCord, `config.toml` for Velocity). Like the single server,
-`port` should be set to an unbound port. The default `8192` works well, however
+1. Set `port` should be to an unbound port. The default `8192` works well, however
 you may have to change it depending on your hosting provider.
+2. Set `method` under `forwarding` to `pluginMessaging`.
 
-Since we are using plugin messaging based forwarding, lets set `method` under
-`forwarding` to `pluginMessaging`. Make sure that `channel` is the same channel
-that you configured your servers to listen to - if you didn't change this value,
-then the default will work.
+This sets up a basic default setup that forwards all votes sent to the proxy to each
+Minecraft server connected to the proxy (all servers you can get to when typing /server).
+You may want to change this, but if the default configuration is acceptable you may
+skip the next section.
 
-NuVotifier saves when it can't immediately forward in a user defined cache. In
-almost all installations this should be `file`, however, some installations may
-instead want `none` or `memory`. If you don't know, the `cache` should be set to
-its default, `file`.
+#### Setting up vote forwarding behavior
 
-By default, NuVotifier will forward the vote to all of the connected Minecraft
-servers (all servers you can get to when typing /server). You can manually
-exclude some of these servers by first uncommenting `excludedServers`, then
-adding the server's name to the `excludedServers` list. After adding, NuVotifier
-will not send any votes to this server. If you only send the vote to the server
-the player joined, these servers are ignored.
+By default, NuVotifier forwards all votes sent to the proxy to each Minecraft server
+connected to the proxy. You can manually exclude some of these servers by first
+uncommenting `excludedServers`, then adding the server's name to the `excludedServers`
+list. NuVotifier will not send any votes to any server list on this list. Likewise, if
+you only send the vote to the server the player joined, these servers are ignored.
 
-NuVotifier can also selectively send the vote to only the server which the
-player has joined. This option can be turned on by setting
-`onlySendToJoinedServer` to true. When this option is on, the vote will attempt
-to go to the server which the player is currently on. If the player is currently
-not on a server (offline), then NuVotifier will then attempt to send the vote to
-the `joinedServerFallback`. If the vote cannot be sent to the
-`joinedServerFallback`, then the vote is saved in the cache until the vote can
-be sent to the `joinedServerFallback` server - note this will not send it to the
-next server the player joins! If you do not want a fallback server and would
-rather the vote be applied when the player next joins, set
-`joinedServerFallback` to `''`. This will cause NuVotifier to save the vote
-until the player joins again.
+NuVotifier can also selectively send the vote to only the server which the player has
+joined. This option can be turned on by setting `onlySendToJoinedServer` to true. When 
+this option is on, the vote will attempt to go to the server which the player is currently
+on. If the player is offline, then NuVotifier will then attempt to send the vote to
+the `joinedServerFallback`. If the vote cannot be sent to the `joinedServerFallback`,
+then the vote is saved in the cache until the vote can be sent to the `joinedServerFallback`
+server - note this will not send it to the next server the player joins! If you do not want
+a fallback server and would rather the vote be applied when the player next joins, set
+`joinedServerFallback` to `''`. This will cause NuVotifier to save the vote until the player
+joins again.
 
 By default, votes are saved for 10 days in the cache. This time can be increased
 or decreased by changing the `cacheTime` field. This number can be as high or low
 as you want. It is measured in days within the cache. This is valid for both the
 `file` and `memory` cache.
-
-Sometimes, caches can grow quite large and try to dump lots of votes back over the
-player's game connection. This is a problem, as the Bukkit server may think it is
-instead the player spamming packets! NuVotifier rate-limits the votes which are
-evicted per second over a plugin messaging channel using the `dumpRate` parameter.
 
 ### Proxy based vote forwarding
 
