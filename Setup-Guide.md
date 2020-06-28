@@ -66,6 +66,9 @@ including the port of the server NuVotifier will be running on. For example,
 if Minecraft is running on the default port (25565), you cannot set `port` also
 to 25565.
 
+Depending on your host and if you have a dedicated IP, you might have to change
+the `ip` value. Usually, the default of `0.0.0.0` works.
+
 ## Vote Listeners
 
 Once you've installed and configured NuVotifier, you'll need to install a vote listener.
