@@ -74,10 +74,6 @@ dependencies {
 ...
 ```
 
-# Vote Listeners and VotifierEvent
-
-Read more about this here: https://github.com/vexsoftware/votifier/wiki/Vote-Listeners-and-VotifierEvent
-
 # Contributing
 
 NuVotifier is an open source GNU GPLv3 licensed project. We accept contributions
