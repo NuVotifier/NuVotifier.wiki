@@ -66,6 +66,13 @@ a proxy. You have an old version of NuVotifier (most likely 2.3.2.2) which made
 some incorrect assumptions about channel buffers. To fix the problem, you will
 need to [download the latest version of NuVotifier](https://github.com/NuVotifier/NuVotifier/releases).
 
+### `CorruptedFrameException`s
+
+If you get this, somebody sent malformed data to NuVotifier. Typically, there is a descriptive
+message (such as telling you the public key is wrong). There are also some sanity checks to ensure
+clients follow the protocol, which show up as messages without any clear resolution.
+_There is nothing you can do_, this is just the unfortunate nature of the internet.
+
 ### Other IOExceptions
 
 Other errors don't show up commonly enough - report an issue with your
