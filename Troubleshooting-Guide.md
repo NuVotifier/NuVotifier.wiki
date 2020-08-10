@@ -100,6 +100,9 @@ it does not work, check the following things:
   invalid channel before 1.13 was released.)
 + Is the server you are having issues with either on the blacklist or not on the
   whitelist?
++ Note that if nobody is connected to the server on the proxy that receives the
+  vote, it will be queued and sent to the server when a player joins the server
+  again.
 
 ### Proxy
 
