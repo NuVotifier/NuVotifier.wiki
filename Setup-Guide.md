@@ -242,10 +242,9 @@ section.
 
 # Debugging NuVotifier
 
-NuVotifier can be difficult to set up in some configurations. If you find you
-don't know what is wrong, you may want to try setting `debug` in each of the
-server's NuVotifier configurations to `true`. This will increase logging within
-your console. 
+If you find you don't know what is wrong, remember to check the console logs in each of the
+server's running NuVotifier.  
+For very large/busy servers, there's an hidden configuration to "quiet" those `debug` logs.  
 
 # Reloading NuVotifier
 
