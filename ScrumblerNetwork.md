@@ -10,3 +10,5 @@ Modality:
 - SkyWars
 - KitPvP
 - Factions
+
+**THIS SERVER USE NUVOTIFIER PLUGIN!!**
