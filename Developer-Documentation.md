@@ -35,8 +35,8 @@ following code snippets:
 ...
     <repositories>
         <repository>
-            <id>bintray-repo</id>
-            <url>https://dl.bintray.com/ichbinjoe/public/</url>
+            <id>jitpack</id>
+            <url>https://jitpack.io</url>
         </repository>
         ...
     </repositories>
@@ -62,7 +62,7 @@ You can include NuVotifier into your gradle project using the following lines:
 ...
 repositories {
     maven {
-        url 'https://dl.bintray.com/ichbinjoe/public/'
+        url 'https://jitpack.io'
     }
     ...
 }
