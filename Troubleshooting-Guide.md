@@ -78,6 +78,12 @@ _There is nothing you can do_, this is just the unfortunate nature of the intern
 Other errors don't show up commonly enough - report an issue with your
 configurations and server logs.
 
+## Why do I get `java.lang.IllegalStateException: zip file closed` when I shutdown the server?
+
+**TL;DR**: This is harmless behavior and if reported your issue will be closed immediately.
+
+In technical terms: Netty (and NuVotifier) does not properly shut down in a class loading environment with classloader unloading, which Bukkit-based plugins do. There is no way to make Netty shut down "completely" in such an environment, and fixing the issue solely on our end requires a rewrite of NuVotifier's networking code, and the time investment in rewriting the networking cost outweighs silencing a slightly annoying error at shutdown.
+
 ## Which forwarding mode should I use?
 
 NuVotifier comes with two forwarding modes: `proxy` and `pluginMessaging`.
