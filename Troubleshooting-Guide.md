@@ -86,7 +86,9 @@ A technical explanation:
 
 On Bukkit-based platforms, there is support for dynamically loading and unloading plugins. Whether this is a good idea or not is up to the user. We believe it is a bad idea and don't support it.
 
-As part of disabling the plugin (whether on reload or on server shutdown), Bukkit platforms will close the class loader. Netty, the networking library used in NuVotifier, does not properly shut down in a class loading environment with classloader unloading. There is no way to make Netty shut down "completely" in such an environment, and fixing the issue solely on our end requires a rewrite of NuVotifier's networking code. Given the required time investment in rewriting the networking cost outweighs silencing a slightly annoying error at shutdown, we do not plan to fix this error.
+As part of disabling the plugin (whether on reload or on server shutdown), Bukkit platforms will close the class loader. Netty, the networking library used in NuVotifier, does not properly shut down in a class loading environment with classloader unloading. There is no way to make Netty shut down "completely" in such an environment, and fixing the issue solely on our end requires a rewrite of NuVotifier's networking code. The error is annoying but harmless since the only scenario we support is a full server shutdown, and in that case, as long as NuVotifier doesn't prevent a clean server shutdown, the error has no practical effect.
+
+Given the required time investment in rewriting the networking cost outweighs silencing a slightly annoying error at shutdown, we do not plan to fix this error.
 
 ## Which forwarding mode should I use?
 
