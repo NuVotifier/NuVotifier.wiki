@@ -146,7 +146,7 @@ Bukkit plugin (you may want to find the original source code or decompile them).
 This applies to Bukkit users only.
 
 The `/reload` command (and in general reloading plugins) is
-[a fundamentally broken concept](https://matthewmiller.dev/blog/problem-with-reload/).
+[a fundamentally broken concept](https://madelinemiller.dev/blog/problem-with-reload/).
 It is also difficult to support in the face of plugins that do their own thread
 management and rely on external dependencies, such as NuVotifier (which uses Netty).
 It would be difficult (and ultimately unproductive) to modify NuVotifier to be
